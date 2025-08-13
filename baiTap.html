@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Do You Love Me</title>
+    <link rel="stylesheet" href="baiTap.css">
+</head>
+<body>
+
+<p class="title">Do You Love Me</p>
+
+<button id="yesBtn" onclick="showLove()">YES</button>
+<button id="noBtn" onmouseover="moveNoButton()">NO</button>
+
+<div id="message"></div>
+
+<script>
+    function showLove() {
+        document.getElementById('message').innerText = "❤️";
+    }
+
+    function moveNoButton() {
+        const noBtn = document.getElementById('noBtn');
+
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = windowWidth - btnWidth;
+        const maxY = windowHeight - btnHeight;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+</script>
+
+</body>
+</html>
